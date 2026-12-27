@@ -34,7 +34,11 @@
     "name": "D Bharath Kumar",
     "jobTitle": "AI & Creative Lead",
     "email": "mailto:redmitearts@gmail.com",
-    "sameAs": ["https://www.behance.net/bnyarts"],
+    "sameAs": [
+      "https://www.behance.net/bnyarts",
+      "https://www.linkedin.com/in/bharathkdas/",
+      "https://www.instagram.com/bharatkdas/"
+    ],
     "knowsAbout": ["Graphic Design", "Video Editing", "Motion Graphics", "UI Design", "Creative Direction", "AI Workflows"]
   }
   </script>
@@ -55,21 +59,21 @@
 
   <style>
     :root {
-      --bg: #070709;
-      --bg-elev: #111115;
-      --bg-panel: #16161c;
+      --bg: #060608;
+      --bg-elev: #0e0e13;
+      --bg-panel: #14141b;
       --fg: #f4f2ec;
-      --fg-soft: #c9c6bd;
-      --mute: #949188;
+      --fg-soft: #d2cfc6;
+      --mute: #9e9b92;
       --line: rgba(244, 242, 236, 0.14);
       --line-strong: rgba(244, 242, 236, 0.34);
       --accent: #ff4a2b;
-      --accent-fg: #070709;
+      --accent-fg: #060608;
       --volt: #d8ff3e;
-      --volt-fg: #070709;
+      --volt-fg: #060608;
       --cobalt: #3868ff;
-      --nav-bg: rgba(7, 7, 9, 0.78);
-      --shadow: 0 30px 90px rgba(0, 0, 0, 0.58);
+      --nav-bg: rgba(6, 6, 8, 0.8);
+      --shadow: 0 30px 90px rgba(0, 0, 0, 0.62);
       --font-display: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -81,19 +85,19 @@
 
     :root[data-theme="light"] {
       --bg: #f4f2ec;
-      --bg-elev: #ebe7de;
+      --bg-elev: #eae5db;
       --bg-panel: #ffffff;
       --fg: #0b0b0e;
-      --fg-soft: #2e2d29;
-      --mute: #5d5a52;
+      --fg-soft: #2b2a26;
+      --mute: #55524b;
       --line: rgba(11, 11, 14, 0.14);
       --line-strong: rgba(11, 11, 14, 0.38);
-      --accent: #e53a1d;
+      --accent: #e0371a;
       --accent-fg: #ffffff;
       --volt: #0b0b0e;
       --volt-fg: #d8ff3e;
-      --nav-bg: rgba(244, 242, 236, 0.82);
-      --shadow: 0 28px 80px rgba(11, 11, 14, 0.18);
+      --nav-bg: rgba(244, 242, 236, 0.85);
+      --shadow: 0 28px 80px rgba(11, 11, 14, 0.16);
       color-scheme: light;
     }
 
@@ -349,15 +353,15 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      background: #070709;
+      background: #060608;
     }
 
     .hero-stage {
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      max-height: calc(100svh - 122px);
-      background: #070709;
+      max-height: calc(100svh - 118px);
+      background: radial-gradient(ellipse at center, #14141c 0%, #060608 78%);
       display: grid;
       place-items: center;
       overflow: hidden;
@@ -370,7 +374,7 @@
       object-fit: contain;
       object-position: center;
       opacity: 1;
-      filter: brightness(1.08) contrast(1.04) saturate(1.05);
+      filter: brightness(1.06) contrast(1.04) saturate(1.04);
       pointer-events: none;
     }
 
@@ -405,12 +409,13 @@
       transform: translateX(-50%) translateY(-2px);
     }
 
-    /* About Me — Editorial Statement (formerly Hero text) */
+    /* About Me — Editorial Statement + Bio & Experience */
     .about {
       position: relative;
-      padding-block: clamp(76px, 11vw, 152px);
+      padding-block: clamp(64px, 8.5vw, 124px);
       overflow: hidden;
       background: var(--bg);
+      border-bottom: 1px solid var(--line);
     }
 
     .hero-glow {
@@ -546,6 +551,120 @@
       justify-content: flex-end;
     }
 
+    /* Bio + Career Snapshot inside About Me */
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+      gap: clamp(32px, 5vw, 72px);
+      margin-top: clamp(44px, 6vw, 76px);
+      padding-top: clamp(34px, 4.5vw, 52px);
+      border-top: 1px solid var(--line);
+      align-items: start;
+    }
+
+    .bio-title {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .bio-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      color: var(--fg-soft);
+      font-size: clamp(16px, 1.25vw, 18.5px);
+      line-height: 1.68;
+      max-width: 58ch;
+    }
+    .bio-copy strong {
+      color: var(--fg);
+      font-weight: 600;
+    }
+
+    .bio-location {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+      margin-top: 24px;
+      color: var(--mute);
+    }
+
+    .bio-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .stat-box {
+      padding: 18px 16px;
+      border-radius: var(--r);
+      border: 1px solid var(--line);
+      background: var(--bg-panel);
+    }
+    .stat-num {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.9rem, 3vw, 2.6rem);
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: var(--accent);
+    }
+    .stat-label {
+      margin-top: 6px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--mute);
+    }
+
+    .exp-list {
+      list-style: none;
+      padding: 0;
+      border-top: 1px solid var(--line);
+    }
+    .exp-item {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .exp-role {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 16.5px;
+      line-height: 1.2;
+      color: var(--fg);
+    }
+    .exp-org {
+      font-size: 13.5px;
+      color: var(--mute);
+      margin-top: 3px;
+    }
+    .exp-date {
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      color: var(--fg-soft);
+      white-space: nowrap;
+    }
+
     /* Kinetic Marquee */
     .marquee {
       position: relative;
@@ -589,8 +708,12 @@
     }
 
     /* Generic Section Spacing & Headers */
+    section[id] {
+      scroll-margin-top: 66px;
+    }
+
     .section {
-      padding-block: clamp(72px, 9.5vw, 140px);
+      padding-block: clamp(64px, 8.5vw, 124px);
     }
 
     .section-alt {
@@ -641,9 +764,11 @@
     /* Scroll reveal */
     .reveal {
       opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.75s var(--ease), transform 0.75s var(--ease);
+      transform: translateY(24px);
+      transition: opacity 0.72s var(--ease), transform 0.72s var(--ease);
     }
+    .reveal-d1 { transition-delay: 0.08s; }
+    .reveal-d2 { transition-delay: 0.16s; }
     .reveal.in {
       opacity: 1;
       transform: translateY(0);
@@ -1030,6 +1155,8 @@
       gap: 10px;
       padding: 14px 20px;
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scroll-snap-type: x proximity;
       background: var(--bg-elev);
       border-bottom: 1px solid var(--line);
       scrollbar-width: thin;
@@ -1037,6 +1164,7 @@
     .gal-item {
       position: relative;
       flex: 0 0 128px;
+      scroll-snap-align: start;
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -1514,6 +1642,7 @@
 
     /* Responsive */
     @media (max-width: 1024px) {
+      .about-grid { grid-template-columns: 1fr; }
       .work-grid[data-layout="asymmetric"] .work-card:nth-child(n) { grid-column: span 6; }
       .work-grid[data-layout="asymmetric"] .work-card:nth-child(2) .card-media { aspect-ratio: 16 / 10; min-height: 0; flex: none; }
       .tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1542,6 +1671,9 @@
       .nav-right { gap: 12px; }
       .hero-bottom { grid-template-columns: 1fr; align-items: start; }
       .hero-actions { justify-content: flex-start; }
+      .exp-item { flex-direction: column; gap: 4px; }
+      .stats-row { gap: 10px; }
+      .stat-box { padding: 14px 12px; }
       .sec-head { grid-template-columns: 1fr; align-items: start; }
       .work-grid[data-layout="asymmetric"] .work-card:nth-child(n),
       .work-card { grid-column: span 12; }
@@ -1552,12 +1684,16 @@
 
     @media (max-width: 560px) {
       .nav-links li:nth-child(4) { display: none; }
-      .hero-outline { -webkit-text-stroke-width: 2.2px; }
+      .hero-outline { -webkit-text-stroke-width: 2px; }
+      .stats-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .stat-num { font-size: 1.55rem; }
+      .stat-label { font-size: 9.5px; }
       .tool-grid,
       .process-grid { grid-template-columns: 1fr; }
       .modal-meta { grid-template-columns: 1fr 1fr; }
       .btn { width: 100%; }
       .hero-actions,
+      .bio-links,
       .contact-actions,
       .modal-links { width: 100%; }
     }
@@ -1660,13 +1796,80 @@
           <span class="hero-line"><span class="hero-accent">direction.</span></span>
         </h2>
 
-        <div class="hero-bottom reveal">
+        <div class="hero-bottom reveal reveal-d1">
           <p class="hero-lead">
-            I&rsquo;m D Bharath Kumar, an AI and creative lead spanning graphic design, video editing, motion graphics, and UI design—turning ambitious ideas into unmistakable work people stop scrolling for.
+            I&rsquo;m D Bharath Kumar, an AI and creative lead spanning graphic design, video editing, motion graphics, sound, and UI—turning ambitious ideas into unmistakable work people stop scrolling for.
           </p>
           <div class="hero-actions">
             <a class="btn primary" href="#work">Explore work <span class="arrow" aria-hidden="true">&searr;</span></a>
-            <a class="btn" href="#contact">Start a project <span class="arrow" aria-hidden="true">&nearr;</span></a>
+            <a class="btn" href="media/Resume/Das%20Bharath%20Kumar_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume PDF <span class="arrow" aria-hidden="true">&nearr;</span></a>
+          </div>
+        </div>
+
+        <div class="about-grid reveal reveal-d2">
+          <div>
+            <h3 class="bio-title">The Story</h3>
+            <div class="bio-copy">
+              <p>It started with a deep curiosity for <strong>visual design and sound</strong>. When financial circumstances led me to step away from my formal graduation, I made a choice: let my work speak louder than a certificate.</p>
+              <p>I taught myself, kept exploring, and earned my place in the creative industry through real-world execution—across real estate, hospitality, healthcare, fintech, events, and film. While many roles look for a degree alongside expertise, I bring what matters most on every brief: <strong>sharp taste, fast adaptability, and the drive to elevate any task I touch.</strong></p>
+            </div>
+            <p class="bio-location mono">
+              <span>Hyderabad, India</span>
+              <span>&middot;</span>
+              <span>Design &middot; Video &middot; Motion &middot; Sound &middot; UI &middot; AI</span>
+            </p>
+            <div class="bio-links">
+              <a class="btn" href="https://www.linkedin.com/in/bharathkdas/" target="_blank" rel="noopener noreferrer">LinkedIn <span class="arrow" aria-hidden="true">&nearr;</span></a>
+              <a class="btn" href="https://www.instagram.com/bharatkdas/" target="_blank" rel="noopener noreferrer">Instagram <span class="arrow" aria-hidden="true">&nearr;</span></a>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="bio-title">Snapshot &amp; Experience</h3>
+            <div class="stats-row">
+              <div class="stat-box">
+                <div class="stat-num">7+</div>
+                <div class="stat-label">Years Active</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-num">40+</div>
+                <div class="stat-label">Portfolio Assets</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-num">6</div>
+                <div class="stat-label">Disciplines</div>
+              </div>
+            </div>
+            <ul class="exp-list">
+              <li class="exp-item">
+                <div>
+                  <div class="exp-role">Creative Designer &amp; Video Editor</div>
+                  <div class="exp-org">SMID Consultant Services &middot; Hyderabad</div>
+                </div>
+                <span class="exp-date">2025 &ndash; Present</span>
+              </li>
+              <li class="exp-item">
+                <div>
+                  <div class="exp-role">Sr. Graphic Designer &amp; Video Editor</div>
+                  <div class="exp-org">Veekay Infrastructures &middot; Hyderabad</div>
+                </div>
+                <span class="exp-date">2023 &ndash; 2025</span>
+              </li>
+              <li class="exp-item">
+                <div>
+                  <div class="exp-role">Graphic Designer</div>
+                  <div class="exp-org">SLNS Properties &middot; Hyderabad</div>
+                </div>
+                <span class="exp-date">2020 &ndash; 2023</span>
+              </li>
+              <li class="exp-item">
+                <div>
+                  <div class="exp-role">Image Editor</div>
+                  <div class="exp-org">Webcoretechnix Software Services &middot; Bengaluru</div>
+                </div>
+                <span class="exp-date">2017 &ndash; 2018</span>
+              </li>
+            </ul>
           </div>
         </div>
       </div>
@@ -1903,14 +2106,14 @@
       name: "D Bharath Kumar",
       email: "redmitearts@gmail.com",
       availability: "Open for projects",
-      behance: "https://www.behance.net/bnyarts"
+      behance: "https://www.behance.net/bnyarts",
+      resume: "media/Resume/Das Bharath Kumar_Resume.pdf"
     };
 
     const SOCIALS = [
-      // Uncomment and update once ready:
-      // { label: "LinkedIn", url: "https://www.linkedin.com/in/your-handle" },
-      // { label: "Instagram", url: "https://www.instagram.com/your-handle" },
-      // { label: "YouTube", url: "https://www.youtube.com/@your-handle" }
+      { label: "LinkedIn", url: "https://www.linkedin.com/in/bharathkdas/" },
+      { label: "Instagram", url: "https://www.instagram.com/bharatkdas/" },
+      { label: "Resume PDF", url: "media/Resume/Das%20Bharath%20Kumar_Resume.pdf" }
     ];
 
     const WORKS = [
@@ -1923,8 +2126,8 @@
         role: "UI & Product Designer",
         tools: "Figma, Photoshop",
         summary: "Digital instrument clusters, Eco/Sport drive modes, live navigation, and media controls built for glanceable readability.",
-        brief: "Design crisp dark and day-mode automotive cockpit interfaces that balance speed, drive telemetry, navigation, and media controls without visual clutter.",
-        outcome: "Delivered 3 distinct cockpit cluster UI screens exploring sporty, eco, and minimal display hierarchies.",
+        brief: "Build a crisp, accessible cockpit UI concept exploring dark and day-mode layouts that balance speed, drive telemetry, navigation, and media controls without visual clutter.",
+        outcome: "Crafted 3 distinct instrument cluster displays exploring Sport, Eco, and minimalist driving modes with clear visual hierarchy.",
         highlight: "3 HMI Cluster Screens · UI System",
         image: "media/thumbs/hmi-display.jpg",
         video: "",
@@ -1946,8 +2149,8 @@
         role: "Poster Designer & Key Art",
         tools: "Photoshop, Illustrator",
         summary: "Atmospheric theatrical posters and concept art crafted for mood, narrative intrigue, and bold typographic billing.",
-        brief: "Create visually arresting key art and pre-production concept posters capturing story tone before the film hits screens.",
-        outcome: "Produced 4 theatrical posters & concept artworks including SCAPE, Production No. 1, and PT concept visuals.",
+        brief: "Capture story mood, mystery, and theatrical impact ahead of release—combining atmospheric photo manipulation, colour grading, and bold billing typography.",
+        outcome: "Produced 4 theatrical posters and concept artworks—led by SCAPE (Banala Creative Works), Production No. 1, and PT key visuals.",
         highlight: "4 Key Art & Concept Posters",
         image: "media/thumbs/poster-scape.jpg",
         video: "",
@@ -1970,8 +2173,8 @@
         role: "Motion Designer & Animator",
         tools: "After Effects, Premiere Pro",
         summary: "Kinetic title sequences, brand promos, vertical reels, and explainer animations built for commercial impact.",
-        brief: "Deliver punchy, scroll-stopping motion graphics spanning 16:9 brand films and 9:16 social campaigns across finance, education, and entertainment.",
-        outcome: "Curated 7 playable motion deliverables including world-record title visuals, BillFox promo, ENETRO, SSCA, and explainer edits.",
+        brief: "Translate brand messages into fast, scroll-stopping motion graphics across both 16:9 widescreen films and 9:16 vertical social formats—pairing pacing with sound design.",
+        outcome: "Shipped 7 motion deliverables spanning world-record title visuals, fintech promos (BillFox), lead-gen storytelling (ENETRO), film course promos (SSCA), and explainer reels.",
         highlight: "7 Playable Motion Videos · 1080p",
         image: "media/thumbs/motion-render.jpg",
         video: "media/02-motion-graphics/RENDER.mp4",
